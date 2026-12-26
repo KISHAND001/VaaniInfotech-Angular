@@ -1,0 +1,94 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="bi bi-stars"></i> SMART SOLUTIONS FOR SMART BUSINESSES</span>
+      <h1>Technology that moves <span>your business</span> forward.</h1>
+      <p>Power your operations with dependable POS systems, business software, hardware and digital solutions from Vaani Infotech.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a class="btn btn-orange btn-lg" routerLink="/products">Explore Products <i class="bi bi-arrow-right"></i></a>
+        <a class="btn btn-outline-light btn-lg" routerLink="/contact">Request a Demo</a>
+      </div>
+      <div class="hero-points">
+        <span><i class="bi bi-check-circle-fill"></i> Software + Hardware</span>
+        <span><i class="bi bi-check-circle-fill"></i> Business-focused support</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="device-card">
+        <div class="device-top">● ● ●</div>
+        <div class="device-screen">
+          <i class="bi bi-bar-chart-line-fill"></i>
+          <strong>Business Dashboard</strong>
+          <div class="fake-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          <small>Sales · Inventory · Reports</small>
+        </div>
+        <div class="device-base"></div>
+      </div>
+      <div class="float-chip chip-a"><i class="bi bi-receipt"></i> Smart POS</div>
+      <div class="float-chip chip-b"><i class="bi bi-shield-check"></i> Reliable solutions</div>
+    </div>
+  </div>
+</section>
+<section class="trust-strip">
+  <div class="container row g-3 text-center mx-auto">
+    <div class="col-6 col-lg-3"><b>POS & ERP</b><small>Business software</small></div>
+    <div class="col-6 col-lg-3"><b>Smart Hardware</b><small>Reliable devices</small></div>
+    <div class="col-6 col-lg-3"><b>Digital Solutions</b><small>Web & marketing</small></div>
+    <div class="col-6 col-lg-3"><b>Ongoing Support</b><small>Help when needed</small></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">WHAT WE OFFER</span>
+      <h2>Products for your everyday business</h2>
+      <p>Explore hardware categories designed to make business operations easier.</p>
+    </div>
+    <div class="row g-4">
+      @for(c of categories; track c.name){
+        <div class="col-sm-6 col-lg-4">
+          <a class="category-card" [routerLink]="['/products']" [queryParams]="{category:c.name}">
+            <span class="icon-box"><i class="bi" [class]="c.icon"></i></span>
+            <h5>{{c.name}}</h5>
+            <p>{{c.desc}}</p>
+            <span class="card-arrow"><i class="bi bi-arrow-up-right"></i></span>
+          </a>
+        </div>
+      }
+    </div>
+    <div class="text-center mt-5"><a class="btn btn-outline-blue" routerLink="/products">View All Products</a></div>
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">OUR SERVICES</span>
+      <h2>Solutions built around your business</h2>
+      <p>From billing and operations to your online presence, one technology partner.</p>
+    </div>
+    <div class="row g-4">
+      @for(s of homeServices; track s.title){
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <span class="icon-box"><i class="bi" [class]="s.icon"></i></span>
+            <h5>{{s.title}}</h5>
+            <p>{{s.desc}}</p>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="text-center mt-4"><a class="btn btn-outline-blue" routerLink="/services">Explore All Services</a></div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container d-lg-flex align-items-center justify-content-between">
+    <div>
+      <span class="eyebrow">LET'S BUILD SOMETHING BETTER</span>
+      <h2>Ready to simplify your business?</h2>
+      <p>Talk to our team about the right solution for your needs.</p>
+    </div>
+    <a class="btn btn-orange btn-lg" routerLink="/contact">Talk to Vaani Infotech <i class="bi bi-arrow-right"></i></a>
+  </div>
+</section>

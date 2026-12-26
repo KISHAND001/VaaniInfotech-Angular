@@ -1,0 +1,43 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">PRODUCT CATALOGUE</span>
+    <h1>Hardware that works as hard as you do.</h1>
+    <p>Explore business devices and peripherals for billing, retail, inventory and operations.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="filter-row">
+      @for(c of categories; track c){
+        <button class="filter-pill" [class.active]="selected===c" (click)="filter(c)">{{c}}</button>
+      }
+    </div>
+    @if(loading){
+      <div class="loading-state mt-4" role="status" aria-live="polite">
+        <span class="spinner-border loading-spinner" aria-hidden="true"></span>
+        <span>Loading products...</span>
+      </div>
+    } @else if(error){
+      <div class="alert alert-warning mt-4">{{error}}</div>
+    } @else {
+      <div class="row g-4 mt-2">
+        @for(p of products; track p.id){
+          <div class="col-sm-6 col-lg-4">
+            <div class="product-card">
+              <div class="product-visual">
+                <i class="bi" [class]="p.icon"></i>
+                <span>VAANI INFOTECH</span>
+              </div>
+              <div class="product-info">
+                <small>{{p.category}} · {{p.brand}}</small>
+                <h5>{{p.name}}</h5>
+                <p>{{p.description}}</p>
+                <a [routerLink]="['/products',p.id]">View details <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,26 @@
+<section class="section">
+  <div class="container">
+    <a routerLink="/products" class="back-link"><i class="bi bi-arrow-left"></i> Back to products</a>
+    @if(loading){
+      <div class="loading-state mt-4" role="status" aria-live="polite">
+        <span class="spinner-border loading-spinner" aria-hidden="true"></span>
+        <span>Loading product...</span>
+      </div>
+    } @else if(product){
+      <div class="row align-items-center g-5 mt-2">
+        <div class="col-md-5">
+          <div class="product-detail-visual"><i class="bi" [class]="product.icon"></i></div>
+        </div>
+        <div class="col-md-7">
+          <span class="eyebrow">{{product.category}}</span>
+          <h1>{{product.name}}</h1>
+          <p class="lead">{{product.description}}</p>
+          <p><b>Brand / Range:</b> {{product.brand}}</p>
+          <a class="btn btn-orange mt-3" routerLink="/contact">Enquire about this product</a>
+        </div>
+      </div>
+    } @else if(error){
+      <div class="alert alert-warning mt-4">{{error}}</div>
+    }
+  </div>
+</section>
