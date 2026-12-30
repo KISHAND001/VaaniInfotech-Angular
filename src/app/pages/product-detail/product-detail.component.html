@@ -1,6 +1,21 @@
-<section class="section">
+<section class="container-fluid page-header py-4">
+  <div class="container text-center py-5">
+    <h1 class="display-2 text-white mb-4">Products</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item"><a routerLink="/products">Products</a></li>
+        @if(product){
+          <li class="breadcrumb-item" aria-current="page">{{product.name}}</li>
+        } @else {
+          <li class="breadcrumb-item" aria-current="page">Product Details</li>
+        }
+      </ol>
+    </nav>
+  </div>
+</section>
+<section class="container-fluid py-5">
   <div class="container">
-    <a routerLink="/products" class="back-link"><i class="bi bi-arrow-left"></i> Back to products</a>
     @if(loading){
       <div class="loading-state mt-4" role="status" aria-live="polite">
         <span class="spinner-border loading-spinner" aria-hidden="true"></span>
@@ -9,7 +24,11 @@
     } @else if(product){
       <div class="row align-items-center g-5 mt-2">
         <div class="col-md-5">
-          <div class="product-detail-visual"><i class="bi" [class]="product.icon"></i></div>
+          <div class="project-item product-detail-project">
+            <div class="project-img">
+              <img [src]="product.imageUrl" [alt]="product.name" class="img-fluid w-100 rounded">
+            </div>
+          </div>
         </div>
         <div class="col-md-7">
           <span class="eyebrow">{{product.category}}</span>

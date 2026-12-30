@@ -1,15 +1,24 @@
-<section class="page-hero">
-  <div class="container">
-    <span class="eyebrow">PRODUCT CATALOGUE</span>
-    <h1>Hardware that works as hard as you do.</h1>
-    <p>Explore business devices and peripherals for billing, retail, inventory and operations.</p>
+<section class="container-fluid page-header py-5">
+  <div class="container text-center py-5">
+    <h1 class="display-2 text-white mb-4">Our Products</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item" aria-current="page">Products</li>
+      </ol>
+    </nav>
   </div>
 </section>
-<section class="section">
+<section class="container-fluid project py-5 mb-5">
   <div class="container">
     <div class="filter-row">
       @for(c of categories; track c){
-        <button class="filter-pill" [class.active]="selected===c" (click)="filter(c)">{{c}}</button>
+        <button class="filter-pill" [class.active]="selected===c" (click)="filterCategory(c)">{{c}}</button>
+      }
+    </div>
+    <div class="filter-row mt-3" aria-label="Filter products by brand">
+      @for(brand of brands; track brand){
+        <button class="filter-pill" [class.active]="selectedBrand===brand" (click)="filterBrand(brand)">{{brand}}</button>
       }
     </div>
     @if(loading){
@@ -23,10 +32,15 @@
       <div class="row g-4 mt-2">
         @for(p of products; track p.id){
           <div class="col-sm-6 col-lg-4">
-            <div class="product-card">
-              <div class="product-visual">
-                <i class="bi" [class]="p.icon"></i>
-                <span>VAANI INFOTECH</span>
+            <div class="project-item product-project">
+              <div class="project-img">
+                <img [src]="p.imageUrl" [alt]="p.name" class="img-fluid w-100 rounded" loading="lazy">
+                <div class="project-content">
+                  <a [routerLink]="['/products',p.id]" class="text-center">
+                    <h4 class="text-secondary">{{p.name}}</h4>
+                    <p class="m-0 text-white">View details</p>
+                  </a>
+                </div>
               </div>
               <div class="product-info">
                 <small>{{p.category}} · {{p.brand}}</small>

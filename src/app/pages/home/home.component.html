@@ -1,80 +1,99 @@
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow"><i class="bi bi-stars"></i> SMART SOLUTIONS FOR SMART BUSINESSES</span>
-      <h1>Technology that moves <span>your business</span> forward.</h1>
-      <p>Power your operations with dependable POS systems, business software, hardware and digital solutions from Vaani Infotech.</p>
-      <div class="d-flex flex-wrap gap-3 mt-4">
-        <a class="btn btn-orange btn-lg" routerLink="/products">Explore Products <i class="bi bi-arrow-right"></i></a>
-        <a class="btn btn-outline-light btn-lg" routerLink="/contact">Request a Demo</a>
-      </div>
-      <div class="hero-points">
-        <span><i class="bi bi-check-circle-fill"></i> Software + Hardware</span>
-        <span><i class="bi bi-check-circle-fill"></i> Business-focused support</span>
-      </div>
+<section class="container-fluid px-0">
+  <div class="carousel slide home-carousel" aria-label="Vaani Infotech highlights">
+    <div class="carousel-indicators">
+      @for(slide of heroSlides; track slide.title; let i = $index){
+        <button type="button" [class.active]="activeHeroSlide===i" [attr.aria-current]="activeHeroSlide===i ? 'true' : null"
+          [attr.aria-label]="'Show slide '+(i+1)" (click)="showHeroSlide(i)"></button>
+      }
     </div>
-    <div class="hero-art">
-      <div class="orb orb-one"></div>
-      <div class="orb orb-two"></div>
-      <div class="device-card">
-        <div class="device-top">● ● ●</div>
-        <div class="device-screen">
-          <i class="bi bi-bar-chart-line-fill"></i>
-          <strong>Business Dashboard</strong>
-          <div class="fake-bars"><i></i><i></i><i></i><i></i><i></i></div>
-          <small>Sales · Inventory · Reports</small>
+    <div class="carousel-inner">
+      @for(slide of heroSlides; track slide.title; let i = $index){
+        <div class="carousel-item" [class.active]="activeHeroSlide===i" [attr.aria-hidden]="activeHeroSlide!==i">
+          <picture>
+            <source media="(max-width: 575px)" [srcset]="slide.mobileImage">
+            <img [src]="slide.image" class="img-fluid" alt="">
+          </picture>
+          <div class="carousel-caption">
+            <div class="container carousel-content">
+              <h6 class="text-secondary h4">{{slide.eyebrow}}</h6>
+              <h1 class="text-white display-1 mb-4">{{slide.title}}</h1>
+              <p class="mb-4 text-white fs-5">{{slide.description}}</p>
+              <a routerLink="/products" class="me-2">
+                <span class="px-4 py-sm-3 px-sm-5 btn btn-secondary rounded-pill carousel-content-btn1">Explore Products</span>
+              </a>
+              <a routerLink="/contact" class="ms-2">
+                <span class="px-4 py-sm-3 px-sm-5 btn btn-primary rounded-pill carousel-content-btn2">Request a Demo</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <div class="device-base"></div>
-      </div>
-      <div class="float-chip chip-a"><i class="bi bi-receipt"></i> Smart POS</div>
-      <div class="float-chip chip-b"><i class="bi bi-shield-check"></i> Reliable solutions</div>
+      }
+    </div>
+    <button class="carousel-control-prev" type="button" aria-label="Previous slide" (click)="previousHeroSlide()">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" aria-label="Next slide" (click)="nextHeroSlide()">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
+<section class="container-fluid bg-secondary py-5">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-lg-3"><h5 class="text-white mb-0">POS & ERP</h5><small class="text-white">Business software</small></div>
+      <div class="col-6 col-lg-3"><h5 class="text-white mb-0">Smart Hardware</h5><small class="text-white">Reliable devices</small></div>
+      <div class="col-6 col-lg-3"><h5 class="text-white mb-0">Digital Solutions</h5><small class="text-white">Web & business tools</small></div>
+      <div class="col-6 col-lg-3"><h5 class="text-white mb-0">Ongoing Support</h5><small class="text-white">Help when needed</small></div>
     </div>
   </div>
 </section>
-<section class="trust-strip">
-  <div class="container row g-3 text-center mx-auto">
-    <div class="col-6 col-lg-3"><b>POS & ERP</b><small>Business software</small></div>
-    <div class="col-6 col-lg-3"><b>Smart Hardware</b><small>Reliable devices</small></div>
-    <div class="col-6 col-lg-3"><b>Digital Solutions</b><small>Web & marketing</small></div>
-    <div class="col-6 col-lg-3"><b>Ongoing Support</b><small>Help when needed</small></div>
-  </div>
-</section>
-<section class="section">
+<section class="container-fluid services py-5 mb-5">
   <div class="container">
-    <div class="section-heading">
-      <span class="eyebrow">WHAT WE OFFER</span>
-      <h2>Products for your everyday business</h2>
+    <div class="text-center mx-auto pb-5" style="max-width: 650px;">
+      <h5 class="text-primary">What We Offer</h5>
+      <h1>Products for your everyday business</h1>
       <p>Explore hardware categories designed to make business operations easier.</p>
     </div>
     <div class="row g-4">
       @for(c of categories; track c.name){
         <div class="col-sm-6 col-lg-4">
-          <a class="category-card" [routerLink]="['/products']" [queryParams]="{category:c.name}">
-            <span class="icon-box"><i class="bi" [class]="c.icon"></i></span>
-            <h5>{{c.name}}</h5>
-            <p>{{c.desc}}</p>
-            <span class="card-arrow"><i class="bi bi-arrow-up-right"></i></span>
-          </a>
+          <div class="services-item bg-light category-item">
+            <div class="p-4 text-center services-content">
+              <div class="services-content-icon">
+                <i class="bi category-icon text-primary" [class]="c.icon"></i>
+                <h4 class="mb-3">{{c.name}}</h4>
+                <p class="mb-4">{{c.desc}}</p>
+                <a class="btn btn-secondary text-white px-4 py-2 rounded-pill" [routerLink]="['/products']"
+                  [queryParams]="{category:c.name}">View Products</a>
+              </div>
+            </div>
+          </div>
         </div>
       }
     </div>
     <div class="text-center mt-5"><a class="btn btn-outline-blue" routerLink="/products">View All Products</a></div>
   </div>
 </section>
-<section class="section section-soft">
+<section class="container-fluid services section-soft py-5 mb-5">
   <div class="container">
-    <div class="section-heading">
-      <span class="eyebrow">OUR SERVICES</span>
-      <h2>Solutions built around your business</h2>
+    <div class="text-center mx-auto pb-5" style="max-width: 650px;">
+      <h5 class="text-primary">Our Services</h5>
+      <h1>Solutions built around your business</h1>
       <p>From billing and operations to your online presence, one technology partner.</p>
     </div>
     <div class="row g-4">
       @for(s of homeServices; track s.title){
         <div class="col-md-6 col-lg-4">
-          <div class="service-card">
-            <span class="icon-box"><i class="bi" [class]="s.icon"></i></span>
-            <h5>{{s.title}}</h5>
-            <p>{{s.desc}}</p>
+          <div class="services-item bg-light">
+            <div class="p-4 text-center services-content">
+              <div class="services-content-icon">
+                <i class="bi category-icon text-primary" [class]="s.icon"></i>
+                <h4 class="mb-3">{{s.title}}</h4>
+                <p class="mb-4">{{s.desc}}</p>
+                <a class="btn btn-secondary text-white px-4 py-2 rounded-pill" [routerLink]="['/services']"
+                  [queryParams]="{category: s.category, id: s.id}">View Details</a>
+              </div>
+            </div>
           </div>
         </div>
       }

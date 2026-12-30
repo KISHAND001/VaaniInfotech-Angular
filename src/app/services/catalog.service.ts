@@ -20,12 +20,15 @@ export class CatalogService {
   private readonly api = environment.apiUrl;
 
   // Get all products (optional category filter)
-  getProducts(category?: string): Observable<Product[]> {
+  getProducts(category?: string, brand?: string): Observable<Product[]> {
 
     let params = new HttpParams();
 
     if (category) {
       params = params.set('category', category);
+    }
+    if (brand) {
+      params = params.set('brand', brand);
     }
 
     return this.http.get<Product[]>(
@@ -43,11 +46,17 @@ export class CatalogService {
   }
 
   // Get all services
-  getServices(): Observable<ServiceItem[]> {
+  getServices(category?: string, id?: number): Observable<ServiceItem[]> {
 
-    return this.http.get<ServiceItem[]>(
-      `${this.api}/services`
-    );
+    let params = new HttpParams();
+    if (category) {
+      params = params.set('category', category);
+    }
+    if (id !== undefined) {
+      params = params.set('id', id);
+    }
+
+    return this.http.get<ServiceItem[]>(`${this.api}/services`, { params });
   }
 
   // Send customer enquiry

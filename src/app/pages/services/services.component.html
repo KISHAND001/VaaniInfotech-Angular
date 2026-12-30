@@ -1,12 +1,21 @@
-<section class="page-hero">
-  <div class="container">
-    <span class="eyebrow">WHAT WE DO</span>
-    <h1>Services that keep your business moving.</h1>
-    <p>Practical technology services for business operations and digital growth.</p>
+<section class="container-fluid page-header py-5">
+  <div class="container text-center py-5">
+    <h1 class="display-2 text-white mb-4">Services</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item" aria-current="page">Services</li>
+      </ol>
+    </nav>
   </div>
 </section>
-<section class="section">
-  <div class="container">
+<section class="container-fluid services py-5 my-5">
+  <div class="container py-5">
+    <div class="filter-row mb-4" aria-label="Filter services by category">
+      @for(category of categories; track category){
+        <button class="filter-pill" [class.active]="selected===category" (click)="filter(category)">{{category}}</button>
+      }
+    </div>
     @if(loading){
       <div class="loading-state" role="status" aria-live="polite">
         <span class="spinner-border loading-spinner" aria-hidden="true"></span>
@@ -15,14 +24,18 @@
     } @else if(error){
       <div class="alert alert-warning">{{error}}</div>
     } @else {
-      <div class="row g-4">
+      <div class="row g-5 services-inner">
         @for(s of services; track s.id){
           <div class="col-md-6 col-lg-4">
-            <div class="service-card service-tall">
-              <span class="icon-box"><i class="bi" [class]="s.icon"></i></span>
-              <h5>{{s.title}}</h5>
-              <p>{{s.description}}</p>
-              <a routerLink="/contact">Discuss your requirement <i class="bi bi-arrow-right"></i></a>
+            <div class="services-item bg-light">
+              <div class="p-4 text-center services-content">
+                <div class="services-content-icon">
+                  <i class="bi category-icon text-primary" [class]="s.icon"></i>
+                  <h4 class="mb-3">{{s.title}}</h4>
+                  <p class="mb-4">{{s.description}}</p>
+                  <a class="btn btn-secondary text-white px-5 py-3 rounded-pill" routerLink="/contact">Discuss your requirement</a>
+                </div>
+              </div>
             </div>
           </div>
         }
